@@ -142,18 +142,25 @@ public class ClientCheatSuiteMod implements ClientModInitializer {
             float k = MathHelper.clamp(smooth, 0.01f, 1f);
             p.setYaw(p.getYaw() + yaw * k); p.setPitch(MathHelper.clamp(p.getPitch() + pitch * k, -90f, 90f));
         }
-        private static void handleTriggerBot(MinecraftClient c, PlayerEntity p, long cooldown, boolean anim) {
-            HitResult hit = c.crosshairTarget;
-     if (!(hit instanceof EntityHitResult)) return
-     def ehr = hit as EntityHitResult
-            Entity e = ehr.getEntity();
-            if (e instanceof LivingEntity living && living.isAlive() && living != p) tryAttack(c, p, living, cooldown, anim);
+        
+  private static void handleTriggerBot(MinecraftClient c, PlayerEntity p, long cooldown, boolean anim) {
+    HitResult hit = c.crosshairTarget;
+
+    if (!(hit instanceof EntityHitResult)) {
+        return;
+    }
+
+    EntityHitResult ehr = (EntityHitResult) hit;
+    Entity e = ehr.getEntity();
+
+    if (e instanceof LivingEntity) {
+        LivingEntity living = (LivingEntity) e;
+
+        if (living.isAlive() && living != p) {
+            tryAttack(c, p, living, cooldown, anim);
         }
-        private static void tryAttack(MinecraftClient c, PlayerEntity p, LivingEntity t, long cooldown, boolean anim) {
-            long now = System.currentTimeMillis();
-            if (now - lastAttackMs < cooldown || c.interactionManager == null) return;
-            c.interactionManager.attackEntity(p, t); p.swingHand(Hand.MAIN_HAND);
-            if (anim) VisualsSystem.triggerSwordSwingBoost(); lastAttackMs = now;
+    }
+}
         }
         public static LivingEntity findClosestLivingTarget(MinecraftClient c, PlayerEntity p, double range) {
             if (c.world == null) return null;
