@@ -144,7 +144,8 @@ public class ClientCheatSuiteMod implements ClientModInitializer {
         }
         private static void handleTriggerBot(MinecraftClient c, PlayerEntity p, long cooldown, boolean anim) {
             HitResult hit = c.crosshairTarget;
-            if (!(hit instanceof EntityHitResult ehr)) return;
+     if (!(hit instanceof EntityHitResult)) return
+     def ehr = hit as EntityHitResult
             Entity e = ehr.getEntity();
             if (e instanceof LivingEntity living && living.isAlive() && living != p) tryAttack(c, p, living, cooldown, anim);
         }
